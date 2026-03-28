@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Splash Engine PRO</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="header-copy">
+      <h1>Splash Engine PRO</h1>
+      <div class="sub">GitHub-ready static app build. Clean, fast, browser-only, and free to host on GitHub Pages.</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="theme-toggle" id="themeToggle" type="button">Toggle theme</button>
+      <div class="small" id="metaText"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="tabbar">
+      <div class="tabs">
+        <button class="tabbtn active" data-tab="generator">Create</button>
+        <button class="tabbtn" data-tab="resources">Manage Library</button>
+        <button class="tabbtn" data-tab="import">Import / Backup</button>
+      </div>
+      <div class="mode-pill" id="headerModePill">Browser-only app</div>
+    </div>
+
+    <div class="tab active" id="tab-generator">
+      <div class="generator-layout">
+        <div class="stack">
+          <div class="surface">
+            <div class="section-title">
+              <div>
+                <div class="section-kicker">Setup</div>
+                <h2>Build your prompt batch</h2>
+              </div>
+              <div class="small">Everything runs in-browser</div>
+            </div>
+            <div class="controls-grid">
+              <div class="field"><label>Gender</label><select id="genderSelect"><option>Womens</option><option>Mens</option></select></div>
+              <div class="field"><label>Age</label><select id="ageSelect"><option>Youth</option><option>Mature</option></select></div>
+              <div class="field"><label>Category</label><select id="categorySelect"></select></div>
+              <div class="field"><label>Original Prompt Row</label><select id="originalPromptSelect"></select></div>
+
+              <div class="field"><label>Prompt Mode</label><select id="promptMode"><option value="random">Randomizer On</option><option value="original">Original Prompt Only</option></select></div>
+              <div class="field"><label>Environment Pack</label><select id="backgroundSelect"></select></div>
+              <div class="field"><label>Hair Mix</label><select id="hairMixSelect"><option>Off</option><option>On</option></select></div>
+              <div class="field"><label>Makeup Mix</label><select id="makeupMixSelect"><option>Off</option><option>On</option></select></div>
+
+              <div class="field"><label>Model</label><select id="modelSelect"><option value="">Auto</option></select></div>
+              <div class="field"><label>Hair</label><select id="hairSelect"><option value="">Auto</option></select></div>
+              <div class="field"><label>Makeup / Grooming</label><select id="makeupSelect"><option value="">Auto</option></select></div>
+              <div class="field"><label>Pose / Behavior</label><select id="behaviorSelect"><option value="">Auto</option></select></div>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="section-title">
+              <div>
+                <div class="section-kicker">Override</div>
+                <h3>Custom environment override</h3>
+              </div>
+            </div>
+            <div class="field"><label>Paste full environment pack</label><textarea id="environmentOverride" placeholder="Paste full environment pack here if needed"></textarea></div>
+          </div>
+
+          <div class="surface sticky-actions">
+            <div class="section-title">
+              <div>
+                <div class="section-kicker">Actions</div>
+                <h3>Generate and export</h3>
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="primary" id="generateBtn" type="button">Generate 10</button>
+              <button class="soft" id="copyAllBtn" type="button">Copy all</button>
+              <button class="soft" id="downloadBtn" type="button">Download CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="surface">
+            <div class="section-title">
+              <div>
+                <div class="section-kicker">System</div>
+                <h3>Live status</h3>
+              </div>
+              <span class="status-pill success" id="modeNote">Ready</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="label">Original Prompts</div><div class="value" id="statPrompts">—</div></div>
+              <div class="stat"><div class="label">Categories</div><div class="value" id="statCategories">—</div></div>
+              <div class="stat"><div class="label">Models</div><div class="value" id="statModels">—</div></div>
+              <div class="stat"><div class="label">Hair</div><div class="value" id="statHair">—</div></div>
+              <div class="stat"><div class="label">Makeup</div><div class="value" id="statMakeup">—</div></div>
+              <div class="stat"><div class="label">Behaviors</div><div class="value" id="statBehaviors">—</div></div>
+            </div>
+            <div class="row">
+              <div class="small" id="statsLine"></div>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="section-title">
+              <div>
+                <div class="section-kicker">Notes</div>
+                <h3>How to keep it free forever</h3>
+              </div>
+            </div>
+            <div class="small">Use GitHub Pages for hosting. Keep data browser-side. Use CSV or JSON for backups. No backend needed unless you want multi-user cloud sync later.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-resources">
+      <div class="resource-toolbar">
+        <div>
+          <div class="section-kicker">Library</div>
+          <h3 style="margin:4px 0 0">Manage prompts, models, hair, makeup, poses, and environments</h3>
+        </div>
+        <div class="filter-row">
+          <div class="field"><label>Resource Type</label>
+            <select id="resourceTypeSelect">
+              <option value="originalPrompts">Original Prompts</option>
+              <option value="models">Models</option>
+              <option value="hair">Hair</option>
+              <option value="makeup">Makeup / Grooming</option>
+              <option value="behaviors">Pose / Behavior</option>
+              <option value="backgrounds">Environment Packs</option>
+            </select>
+          </div>
+          <div class="field"><label>Filter Gender</label><select id="resourceGenderFilter"><option value="All">All</option><option value="Womens">Womens</option><option value="Mens">Mens</option></select></div>
+          <div class="field"><label>Filter Age</label><select id="resourceAgeFilter"><option value="All">All</option><option value="Youth">Youth</option><option value="Mature">Mature</option></select></div>
+        </div>
+      </div>
+      <div class="resource-scroll"><div id="resourcesContainer"></div></div>
+    </div>
+
+    <div class="tab" id="tab-import">
+      <div class="import-grid">
+        <div class="card">
+          <div class="section-kicker">Sample</div>
+          <h3 style="margin:4px 0 6px">CSV template</h3>
+          <div class="small" style="margin-bottom:8px">Use this structure for prompts or other resource imports.</div>
+          <textarea id="sampleCsvBox" readonly style="min-height:280px"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="soft" type="button" id="copySampleBtn">Copy sample CSV</button>
+            <button class="soft" type="button" id="downloadSampleBtn">Download sample CSV</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-kicker">Import</div>
+          <h3 style="margin:4px 0 6px">Upload resource data</h3>
+          <div class="small" style="margin-bottom:8px">Imports sync instantly into Resources and Generator dropdowns.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <select id="importTargetSelect">
+              <option value="originalPrompts">Original Prompts</option>
+              <option value="models">Models</option>
+              <option value="hair">Hair</option>
+              <option value="makeup">Makeup / Grooming</option>
+              <option value="behaviors">Pose / Behavior</option>
+              <option value="backgrounds">Environment Packs</option>
+            </select>
+            <select id="importModeSelect">
+              <option value="replace">Replace target type</option>
+              <option value="append">Append to target type</option>
+            </select>
+          </div>
+          <input id="importFileInput" type="file" accept=".csv,.tsv,.txt">
+          <textarea id="rawImportBox" placeholder="Or paste CSV / TSV rows here" style="min-height:180px"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="primary" type="button" id="importBtn">Import Resource Data</button>
+            <button class="soft" type="button" id="resetImportedBtn">Reset to bundled data</button>
+          </div>
+          <div class="small" id="importStatus" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="cards"></div>
+  <div class="footer-note">Static version for GitHub Pages • no backend • free hosting</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
